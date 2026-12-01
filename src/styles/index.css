@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F5F2E9;
+  --color-cream: #ECE9DE;
+  --color-forest: #263B32;
+  --color-forest-light: #3D5549;
+  --color-sage: #8C9B83;
+  --color-sage-dark: #657762;
+  --color-charcoal: #252A27;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", Arial, sans-serif;
+  --font-mono: "DM Mono", monospace;
+}
+
+:root[data-theme='dark'] {
+  --color-forest-light: #526B5D;
+}
+
+:root { font-family: var(--font-sans); font-synthesis: none; text-rendering: optimizeLegibility; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: #F5F2E9; }
+[data-theme='dark'] body { background: #1D2723; }
+[data-theme='dark'] .bg-ivory { background-color: #1D2723; }
+[data-theme='dark'] .bg-cream { background-color: #25332D; }
+[data-theme='dark'] .text-charcoal { color: #F0EEE4; }
+[data-theme='dark'] .text-forest { color: #E9E6D9; }
+[data-theme='dark'] .text-sage-dark { color: #B8C5AE; }
+button, a, select, input { font: inherit; }
+.eyebrow { font-family: var(--font-mono); font-size: 10px; line-height: 1.2; letter-spacing: .16em; text-transform: uppercase; }
+.section-title { font-family: var(--font-serif); font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: .98; letter-spacing: -.055em; color: var(--color-forest); }
+.button { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: .7rem 1.1rem; font-size: .875rem; font-weight: 500; transition: background-color .2s, color .2s, border-color .2s, transform .2s; }
+.button:hover { transform: translateY(-1px); }
+.button-dark { background: var(--color-forest); color: var(--color-ivory); }
+.button-dark:hover { background: var(--color-forest-light); }
+.button-outline { border: 1px solid rgba(38,59,50,.28); color: var(--color-forest); }
+.button-outline:hover { border-color: var(--color-forest); background: rgba(38,59,50,.05); }
+.button-light { background: var(--color-ivory); color: var(--color-forest); }
+.button-light:hover { background: white; }
+::selection { background: var(--color-sage); color: var(--color-forest); }
+.leaflet-container { font-family: var(--font-sans); background: #dfe4d7; }
+.leaflet-control-attribution { font-size: 9px !important; }
+.dark-map .leaflet-tile { filter: brightness(.72) saturate(.75); }
+.dimension-diagram { border: 1px solid color-mix(in srgb, var(--color-forest) 15%, transparent); padding: 1rem; }
+.dimension-diagram-compact { padding: .75rem; }
